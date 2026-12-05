@@ -1,0 +1,219 @@
+{
+  "metadata": {
+    "title": "Freezebeat: freeze dance music that stops at random",
+    "description": "Freezebeat plays royalty-free tracks and pauses them at random, for freeze dance, dance stop and musical statues. It runs in the browser, with no account."
+  },
+  "sections": [
+    {
+      "type": "hero-split",
+      "overline": "Freeze dance, dance stop, statues",
+      "title": "The music stops. Everybody freezes.",
+      "highlight": "freezes.",
+      "description": "Freezebeat plays royalty-free tracks and pauses them at random. You set how long the music plays, Freezebeat picks the moment it stops.",
+      "buttons": [
+        {
+          "label": "Start playing",
+          "href": "/play"
+        }
+      ],
+      "facts": [
+        {
+          "icon": "Globe",
+          "text": "Runs in the browser"
+        },
+        {
+          "icon": "UserRoundX",
+          "text": "No account"
+        },
+        {
+          "icon": "Music",
+          "text": "Royalty-free, credited music"
+        },
+        {
+          "icon": "Speaker",
+          "text": "Your phone and any speaker"
+        }
+      ]
+    },
+    {
+      "type": "process-linear",
+      "overline": "How it works",
+      "title": "You set the rules, Freezebeat stops the music",
+      "step": [
+        {
+          "icon": "Timer",
+          "title": "Set the play time",
+          "description": "Choose a min and a max for how long the music plays before a stop, like 8 to 25 seconds."
+        },
+        {
+          "icon": "Shuffle",
+          "title": "It stops at random",
+          "description": "The track pauses at a random moment in that range. That is when everybody freezes."
+        },
+        {
+          "icon": "Play",
+          "title": "Resume your way",
+          "description": "The music comes back on its own after a random freeze time, or when you tap Resume."
+        },
+        {
+          "icon": "Hand",
+          "title": "Take over any time",
+          "description": "Hit the big Stop now button, skip a track or pick another song from the track list."
+        }
+      ]
+    },
+    {
+      "type": "stats-stack",
+      "overline": "The music",
+      "title": "20 upbeat songs in the mix",
+      "description": "Royalty-free songs by Kevin MacLeod, from Disco to Ska. Pick the ones you want from the track list.",
+      "songs": [
+        {
+          "title": "Disco con Tutti",
+          "style": "Disco"
+        },
+        {
+          "title": "Funky Chunk",
+          "style": "Funk"
+        },
+        {
+          "title": "Enter the Party",
+          "style": "Funk"
+        },
+        {
+          "title": "Show Your Moves",
+          "style": "Electro"
+        },
+        {
+          "title": "Electro Cabello",
+          "style": "Disco"
+        },
+        {
+          "title": "Beachfront Celebration",
+          "style": "Latin"
+        },
+        {
+          "title": "Peppy Pepe",
+          "style": "Latin"
+        },
+        {
+          "title": "Notanico Merengue",
+          "style": "Latin"
+        },
+        {
+          "title": "Pinball Spring",
+          "style": "Electro"
+        },
+        {
+          "title": "Feelin Good",
+          "style": "Rock"
+        },
+        {
+          "title": "Dance Monster",
+          "style": "Electro"
+        },
+        {
+          "title": "Leblon",
+          "style": "Latin"
+        },
+        {
+          "title": "Voxel Revolution",
+          "style": "Electro"
+        },
+        {
+          "title": "Bit Shift",
+          "style": "8-bit"
+        },
+        {
+          "title": "Monkeys Spinning Monkeys",
+          "style": "Silly"
+        },
+        {
+          "title": "Fluffing a Duck",
+          "style": "Silly"
+        },
+        {
+          "title": "Stringed Disco",
+          "style": "Disco"
+        },
+        {
+          "title": "Your Call",
+          "style": "Funk"
+        },
+        {
+          "title": "Blue Ska",
+          "style": "Ska"
+        },
+        {
+          "title": "Pookatori and Friends",
+          "style": "Electro"
+        }
+      ],
+      "stats": [
+        {
+          "number": "20",
+          "description": "upbeat songs"
+        },
+        {
+          "number": "8",
+          "description": "styles",
+          "chips": ["Disco", "Funk", "Latin", "Electro", "8-bit", "Silly", "Rock", "Ska"]
+        },
+        {
+          "number": "110–144",
+          "description": "beats per minute"
+        }
+      ],
+      "credit": "All songs by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 (CC BY 4.0)."
+    },
+    {
+      "type": "faq-list",
+      "overline": "FAQ",
+      "title": "Good to know before the first freeze",
+      "faqlist": [
+        {
+          "question": "What is Freezebeat for?",
+          "answer": "Freeze dance, also called dance stop or musical statues. The music plays, stops at random and everybody freezes until it starts again."
+        },
+        {
+          "question": "Do I need an account?",
+          "answer": "No. Freezebeat runs in the browser, with no account."
+        },
+        {
+          "question": "What do I need to play?",
+          "answer": "A phone or laptop with a browser. Connect a speaker so the whole room can hear."
+        },
+        {
+          "question": "Where does the music come from?",
+          "answer": "Every song is by Kevin MacLeod from incompetech.com. They are royalty-free, licensed under CC BY 4.0, and every song is credited."
+        },
+        {
+          "question": "How long does the music play?",
+          "answer": [
+            "You set a min and a max, for example 8 to 25 seconds.",
+            "Each stop comes at a random moment in that range, and the big Stop now button stops it whenever you like."
+          ]
+        },
+        {
+          "question": "How does the music start again?",
+          "answer": "You choose. It resumes on its own after a random freeze time, or waits until you tap Resume."
+        }
+      ],
+      "section_theme": "Base"
+    },
+    {
+      "type": "callout-split",
+      "overline": "Ready?",
+      "title": "Clear the floor and press play",
+      "description": "Open Freezebeat on your phone, connect a speaker and pick the first track.",
+      "buttons": [
+        {
+          "label": "Start playing",
+          "href": "/play"
+        }
+      ],
+      "section_theme": "Brand",
+      "animate_background": true
+    }
+  ]
+}

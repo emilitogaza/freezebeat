@@ -1,0 +1,202 @@
+[
+  {
+    "id": "disco-con-tutti",
+    "title": "Disco con Tutti",
+    "artist": "Kevin MacLeod",
+    "style": "Disco",
+    "bpm": 115,
+    "duration": 236,
+    "src": "/music/disco-con-tutti.mp3",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200091"
+  },
+  {
+    "id": "funky-chunk",
+    "title": "Funky Chunk",
+    "artist": "Kevin MacLeod",
+    "style": "Funk",
+    "bpm": 115,
+    "duration": 239,
+    "src": "/music/funky-chunk.mp3",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500054"
+  },
+  {
+    "id": "enter-the-party",
+    "title": "Enter the Party",
+    "artist": "Kevin MacLeod",
+    "style": "Funk",
+    "bpm": 120,
+    "duration": 188,
+    "src": "/music/enter-the-party.mp3",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100240"
+  },
+  {
+    "id": "show-your-moves",
+    "title": "Show Your Moves",
+    "artist": "Kevin MacLeod",
+    "style": "Electro",
+    "bpm": 136,
+    "duration": 215,
+    "src": "/music/show-your-moves.mp3",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100751"
+  },
+  {
+    "id": "electro-cabello",
+    "title": "Electro Cabello",
+    "artist": "Kevin MacLeod",
+    "style": "Disco",
+    "bpm": 117,
+    "duration": 191,
+    "src": "/music/electro-cabello.mp3",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400048"
+  },
+  {
+    "id": "beachfront-celebration",
+    "title": "Beachfront Celebration",
+    "artist": "Kevin MacLeod",
+    "style": "Latin",
+    "bpm": 120,
+    "duration": 187,
+    "src": "/music/beachfront-celebration.mp3",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200022"
+  },
+  {
+    "id": "peppy-pepe",
+    "title": "Peppy Pepe",
+    "artist": "Kevin MacLeod",
+    "style": "Latin",
+    "bpm": 124,
+    "duration": 159,
+    "src": "/music/peppy-pepe.mp3",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100115"
+  },
+  {
+    "id": "notanico-merengue",
+    "title": "Notanico Merengue",
+    "artist": "Kevin MacLeod",
+    "style": "Latin",
+    "bpm": 120,
+    "duration": 181,
+    "src": "/music/notanico-merengue.mp3",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100130"
+  },
+  {
+    "id": "pinball-spring",
+    "title": "Pinball Spring",
+    "artist": "Kevin MacLeod",
+    "style": "Electro",
+    "bpm": 116,
+    "duration": 236,
+    "src": "/music/pinball-spring.mp3",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100741"
+  },
+  {
+    "id": "feelin-good",
+    "title": "Feelin Good",
+    "artist": "Kevin MacLeod",
+    "style": "Rock",
+    "bpm": 131,
+    "duration": 225,
+    "src": "/music/feelin-good.mp3",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100475"
+  },
+  {
+    "id": "dance-monster",
+    "title": "Dance Monster",
+    "artist": "Kevin MacLeod",
+    "style": "Electro",
+    "bpm": 120,
+    "duration": 200,
+    "src": "/music/dance-monster.mp3",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100272"
+  },
+  {
+    "id": "leblon",
+    "title": "Leblon",
+    "artist": "Kevin MacLeod",
+    "style": "Latin",
+    "bpm": 122,
+    "duration": 197,
+    "src": "/music/leblon.mp3",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100866"
+  },
+  {
+    "id": "voxel-revolution",
+    "title": "Voxel Revolution",
+    "artist": "Kevin MacLeod",
+    "style": "Electro",
+    "bpm": 122,
+    "duration": 130,
+    "src": "/music/voxel-revolution.mp3",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000025"
+  },
+  {
+    "id": "bit-shift",
+    "title": "Bit Shift",
+    "artist": "Kevin MacLeod",
+    "style": "8-bit",
+    "bpm": 130,
+    "duration": 192,
+    "src": "/music/bit-shift.mp3",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600045"
+  },
+  {
+    "id": "monkeys-spinning-monkeys",
+    "title": "Monkeys Spinning Monkeys",
+    "artist": "Kevin MacLeod",
+    "style": "Silly",
+    "bpm": 144,
+    "duration": 125,
+    "src": "/music/monkeys-spinning-monkeys.mp3",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400011"
+  },
+  {
+    "id": "fluffing-a-duck",
+    "title": "Fluffing a Duck",
+    "artist": "Kevin MacLeod",
+    "style": "Silly",
+    "bpm": 122,
+    "duration": 67,
+    "src": "/music/fluffing-a-duck.mp3",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100768"
+  },
+  {
+    "id": "stringed-disco",
+    "title": "Stringed Disco",
+    "artist": "Kevin MacLeod",
+    "style": "Disco",
+    "bpm": 118,
+    "duration": 175,
+    "src": "/music/stringed-disco.mp3",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100059"
+  },
+  {
+    "id": "your-call",
+    "title": "Your Call",
+    "artist": "Kevin MacLeod",
+    "style": "Funk",
+    "bpm": 120,
+    "duration": 224,
+    "src": "/music/your-call.mp3",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500010"
+  },
+  {
+    "id": "blue-ska",
+    "title": "Blue Ska",
+    "artist": "Kevin MacLeod",
+    "style": "Ska",
+    "bpm": 110,
+    "duration": 146,
+    "src": "/music/blue-ska.mp3",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600011"
+  },
+  {
+    "id": "pookatori-and-friends",
+    "title": "Pookatori and Friends",
+    "artist": "Kevin MacLeod",
+    "style": "Electro",
+    "bpm": 124,
+    "duration": 248,
+    "src": "/music/pookatori-and-friends.mp3",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700002"
+  }
+]

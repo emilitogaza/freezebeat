@@ -1,0 +1,175 @@
+@keyframes fb-sheet-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+@keyframes fb-pop {
+  from {
+    transform: scale(1.18);
+  }
+}
+
+.fb-sheet[open] {
+  animation: fb-sheet-up 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fb-pop {
+  display: inline-block;
+  animation: fb-pop 300ms var(--ease-spring-bounce);
+}
+
+/* --kick is 1 on the beat and falls to 0 before the next, --side flips every beat */
+.fb-dance {
+  transform-origin: left bottom;
+  transform: translateY(calc(var(--kick, 0) * -0.08em)) rotate(calc(var(--kick, 0) * var(--side, 1) * 1.6deg));
+}
+
+.fb-bob {
+  transform: translateY(calc(var(--kick, 0) * -3px));
+}
+
+.fb-pump {
+  transform: scale(calc(1 + var(--kick, 0) * 0.035));
+}
+
+.fb-range,
+.fb-dual {
+  --thumb: 2rem;
+  --track: 0.75rem;
+  --chip: 3.5rem;
+}
+
+.fb-range {
+  appearance: none;
+  width: 100%;
+  height: var(--thumb);
+  background: none;
+  cursor: pointer;
+}
+
+.fb-range::-webkit-slider-runnable-track {
+  height: var(--track);
+  border-radius: var(--radius-1_5);
+  background: linear-gradient(
+    to right,
+    var(--color-brand) calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--pct, 0)),
+    var(--color-fill) 0
+  );
+}
+
+.fb-range::-moz-range-track {
+  height: var(--track);
+  border-radius: var(--radius-1_5);
+  background: linear-gradient(
+    to right,
+    var(--color-brand) calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--pct, 0)),
+    var(--color-fill) 0
+  );
+}
+
+.fb-range::-webkit-slider-thumb {
+  appearance: none;
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((var(--track) - var(--thumb)) / 2);
+  border: 4px solid var(--color-brand);
+  border-radius: var(--radius-3);
+  background: var(--color-fill-raised);
+  box-shadow: 0 2px 8px rgb(6 34 46 / 0.2);
+  transition: transform 300ms var(--ease-spring-bounce);
+}
+
+.fb-range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 4px solid var(--color-brand);
+  border-radius: var(--radius-3);
+  background: var(--color-fill-raised);
+  box-shadow: 0 2px 8px rgb(6 34 46 / 0.2);
+  transition: transform 300ms var(--ease-spring-bounce);
+}
+
+.fb-range:active::-webkit-slider-thumb {
+  transform: scale(1.2) rotate(8deg);
+}
+
+.fb-range:active::-moz-range-thumb {
+  transform: scale(1.2) rotate(8deg);
+}
+
+.fb-range:focus-visible {
+  outline: none;
+}
+
+.fb-range:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+.fb-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* Two ranges on one track: only their thumbs take the pointer. Each value sits over its thumb's outer edge */
+.fb-dual-lo {
+  left: max(0px, calc((100% - var(--thumb)) * var(--lo) + var(--thumb) - var(--chip)));
+}
+
+.fb-dual-hi {
+  left: min(calc(100% - var(--chip)), calc((100% - var(--thumb)) * var(--hi)));
+}
+
+.fb-dual-track::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: calc(50% - var(--track) / 2);
+  height: var(--track);
+  border-radius: var(--radius-1_5);
+  background: linear-gradient(
+    to right,
+    var(--color-fill) calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--lo)),
+    var(--color-brand) 0 calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--hi)),
+    var(--color-fill) 0
+  );
+}
+
+.fb-range-dual {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.fb-range-dual::-webkit-slider-runnable-track {
+  background: none;
+}
+
+.fb-range-dual::-moz-range-track {
+  background: none;
+}
+
+.fb-range-dual::-webkit-slider-thumb {
+  pointer-events: auto;
+}
+
+.fb-range-dual::-moz-range-thumb {
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fb-sheet[open],
+  .fb-pop {
+    animation: none;
+  }
+
+  .fb-dance,
+  .fb-bob,
+  .fb-pump {
+    transform: none;
+  }
+}
