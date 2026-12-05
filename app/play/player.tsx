@@ -37,16 +37,24 @@ const BOUNCE = { type: "spring", stiffness: 500, damping: 12 } as const;
 
 function kick(t: number) {
   const attack = 0.12;
-  return t < attack ? Math.sin(((t / attack) * Math.PI) / 2) : ((1 - t) / (1 - attack)) ** 2;
+  return t < attack
+    ? Math.sin(((t / attack) * Math.PI) / 2)
+    : ((1 - t) / (1 - attack)) ** 2;
 }
 
 export function Player() {
   const audio = useRef<HTMLAudioElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const [stored, setSettings] = useStored<Settings>("freezebeat:settings", DEFAULT_SETTINGS);
+  const [stored, setSettings] = useStored<Settings>(
+    "freezebeat:settings",
+    DEFAULT_SETTINGS
+  );
   const [storedMix, setMix] = useStored<string[]>("freezebeat:mix", DEFAULT_MIX);
   const settings = useMemo(() => ({ ...DEFAULT_SETTINGS, ...stored }), [stored]);
-  const mix = useMemo(() => tracks.filter((t) => storedMix.includes(t.id)).map((t) => t.id), [storedMix]);
+  const mix = useMemo(
+    () => tracks.filter((t) => storedMix.includes(t.id)).map((t) => t.id),
+    [storedMix]
+  );
 
   const [game, setGame] = useState<Game>(READY);
   const [order, setOrder] = useState(mix);
@@ -68,7 +76,9 @@ export function Player() {
   useEffect(() => {
     const next = settings.shuffle ? shuffled(mix) : mix;
     setOrder(next);
-    setCurrent((id) => (phaseRef.current !== "ready" && id && next.includes(id) ? id : next[0]));
+    setCurrent((id) =>
+      phaseRef.current !== "ready" && id && next.includes(id) ? id : next[0]
+    );
   }, [mix, settings.shuffle]);
 
   useEffect(() => {
@@ -178,12 +188,15 @@ export function Player() {
       ref={stage}
       className={cn(
         "flex min-h-dvh flex-col text-ink transition-colors duration-200",
-        playing ? "bg-brand" : "bg-fill",
+        playing ? "bg-brand" : "bg-fill"
       )}
     >
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col px-5 pt-4 pb-6 sm:max-w-lg sm:pt-8">
         <header className="flex items-center justify-between">
-          <Link href="/" className="fb-bob rounded-2 font-[780] text-xl tracking-[-0.02em]">
+          <Link
+            href="/"
+            className="fb-bob rounded-2 font-[780] text-xl tracking-[-0.02em]"
+          >
             Freezebeat
           </Link>
           <div className="fb-bob flex gap-2">
@@ -208,12 +221,18 @@ export function Player() {
 
         <div className="mt-10 flex flex-col gap-2.5" aria-live="polite">
           <h1 className="fb-dance text-8xl leading-[0.9]">{word}</h1>
-          <p className="fb-bob font-medium text-lg">{track ? sub : "Pick at least one song to play."}</p>
+          <p className="fb-bob font-medium text-lg">
+            {track ? sub : "Pick at least one song to play."}
+          </p>
           {settings.countdown && playing && (
-            <p className="font-bold tabular-nums">Next stop in {Math.ceil(game.untilStop)} s</p>
+            <p className="font-bold tabular-nums">
+              Next stop in {Math.ceil(game.untilStop)} s
+            </p>
           )}
           {settings.countdown && phase === "frozen" && settings.autoResume && (
-            <p className="font-bold tabular-nums">Music is back in {Math.max(0, freezeLeft)} s</p>
+            <p className="font-bold tabular-nums">
+              Music is back in {Math.max(0, freezeLeft)} s
+            </p>
           )}
         </div>
 
@@ -229,12 +248,16 @@ export function Player() {
               transition={BOUNCE}
               className={cn(
                 "flex size-61 flex-col items-center justify-center gap-2 ring-14 transition-colors duration-200",
-                big.tone,
+                big.tone
               )}
             >
               <big.Icon className="icon-16 icon-bold fill-current" />
               <span className="font-[800] text-3xl tracking-[-0.02em]">{big.label}</span>
-              {phase === "frozen" && <span className="font-semibold tabular-nums">Frozen {clock(game.frozenFor)}</span>}
+              {phase === "frozen" && (
+                <span className="font-semibold tabular-nums">
+                  Frozen {clock(game.frozenFor)}
+                </span>
+              )}
             </m.button>
           ) : (
             <button
@@ -251,7 +274,9 @@ export function Player() {
         {track && (
           <div className="flex items-center gap-3 rounded-6 bg-fill-raised py-3.5 pr-3.5 pl-4.5">
             <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-              <p className="fb-bob truncate font-bold text-lg leading-tight">{track.title}</p>
+              <p className="fb-bob truncate font-bold text-lg leading-tight">
+                {track.title}
+              </p>
               <p className="truncate text-ink-dim text-sm">
                 {track.style} · {track.bpm} BPM
               </p>
@@ -279,7 +304,11 @@ export function Player() {
                 transition={BOUNCE}
                 className="grid size-12 shrink-0 place-items-center bg-fill-dark text-ink-flip"
               >
-                {playing ? <Pause className="icon-5 fill-current" /> : <Play className="icon-5 fill-current" />}
+                {playing ? (
+                  <Pause className="icon-5 fill-current" />
+                ) : (
+                  <Play className="icon-5 fill-current" />
+                )}
               </m.button>
               <button
                 type="button"
@@ -304,7 +333,8 @@ export function Player() {
         onTimeUpdate={(e) => setAt(e.currentTarget.currentTime)}
         onLoadedMetadata={(e) => {
           const el = e.currentTarget;
-          if (settingsRef.current.randomStart) el.currentTime = between(0, el.duration * 0.4);
+          if (settingsRef.current.randomStart)
+            el.currentTime = between(0, el.duration * 0.4);
         }}
         onCanPlay={(e) => {
           if (phaseRef.current === "playing") e.currentTarget.play().catch(() => {});
