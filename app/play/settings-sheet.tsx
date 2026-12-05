@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { DEFAULT_SETTINGS, MIN_FREEZE, type Settings } from "@/lib/game";
 import { cn } from "@/lib/utils";
 import { Card, Chip, DualRange, Range, Switch, Tick } from "./controls";
@@ -47,6 +48,14 @@ export function SettingsSheet({
 }) {
   const set = (patch: Partial<Settings>) => onChange({ ...settings, ...patch });
   const { minPlay, maxPlay } = settings;
+
+  // iOS ignores writes to volume, only the side buttons set it there
+  const [canSetVolume, setCanSetVolume] = useState(true);
+  useEffect(() => {
+    const probe = new Audio();
+    probe.volume = 0.5;
+    setCanSetVolume(probe.volume === 0.5);
+  }, []);
 
   return (
     <Sheet open={open} onClose={onClose} title="Settings">
@@ -141,14 +150,16 @@ export function SettingsSheet({
       </Card>
 
       <Card title="Sound">
-        <Range
-          label="Volume"
-          unit="%"
-          min={0}
-          max={100}
-          value={Math.round(settings.volume * 100)}
-          onChange={(v) => set({ volume: v / 100 })}
-        />
+        {canSetVolume && (
+          <Range
+            label="Volume"
+            unit="%"
+            min={0}
+            max={100}
+            value={Math.round(settings.volume * 100)}
+            onChange={(v) => set({ volume: v / 100 })}
+          />
+        )}
         <p className="-mt-2 text-ink-dim">
           On an iPhone the side buttons set the volume. Connect a speaker so the whole
           room hears the stop.

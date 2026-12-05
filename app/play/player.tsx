@@ -51,15 +51,16 @@ export function Player() {
   );
   const [storedMix, setMix] = useStored<string[]>("freezebeat:mix", DEFAULT_MIX);
   const settings = useMemo(() => ({ ...DEFAULT_SETTINGS, ...stored }), [stored]);
-  const mix = useMemo(
-    () => tracks.filter((t) => storedMix.includes(t.id)).map((t) => t.id),
-    [storedMix]
-  );
+  const mix = useMemo(() => {
+    const ids = Array.isArray(storedMix) ? storedMix : DEFAULT_MIX;
+    return tracks.filter((t) => ids.includes(t.id)).map((t) => t.id);
+  }, [storedMix]);
 
   const [game, setGame] = useState<Game>(READY);
   const [order, setOrder] = useState(mix);
   const [current, setCurrent] = useState(mix[0]);
   const [at, setAt] = useState(0);
+  const [errors, setErrors] = useState(0);
   const [sheet, setSheet] = useState<"songs" | "settings" | null>(null);
 
   const settingsRef = useRef(settings);
@@ -76,6 +77,7 @@ export function Player() {
   useEffect(() => {
     const next = settings.shuffle ? shuffled(mix) : mix;
     setOrder(next);
+    if (!next.length) setGame(pause);
     setCurrent((id) =>
       phaseRef.current !== "ready" && id && next.includes(id) ? id : next[0]
     );
@@ -84,7 +86,8 @@ export function Player() {
   useEffect(() => {
     const el = audio.current;
     if (!el) return;
-    if (phase === "playing") el.play().catch(() => setGame(pause));
+    if (phase === "playing")
+      el.play().catch((e) => e.name === "NotAllowedError" && setGame(pause));
     else el.pause();
   }, [phase]);
 
@@ -94,14 +97,21 @@ export function Player() {
 
   useEffect(() => {
     if (phase !== "playing" && phase !== "frozen") return;
+    const el = audio.current;
     let last = performance.now();
-    const id = setInterval(() => {
+    const step = () => {
       const now = performance.now();
       const dt = (now - last) / 1000;
       last = now;
       setGame((g) => tick(g, dt, settingsRef.current));
-    }, 200);
-    return () => clearInterval(id);
+    };
+    const id = setInterval(step, 200);
+    // Timers are throttled in a hidden tab, timeupdate keeps coming while the music plays
+    el?.addEventListener("timeupdate", step);
+    return () => {
+      clearInterval(id);
+      el?.removeEventListener("timeupdate", step);
+    };
   }, [phase]);
 
   const bpm = track?.bpm;
@@ -151,13 +161,19 @@ export function Player() {
   function next() {
     const i = order.indexOf(current);
     const id = order[(i + 1) % order.length];
-    if (id === current && audio.current) audio.current.currentTime = 0;
+    const el = audio.current;
+    if (id === current && el) {
+      el.currentTime = settings.randomStart ? between(0, (el.duration || 0) * 0.4) : 0;
+      if (playing) el.play().catch(() => {});
+    }
     setCurrent(id);
     setAt(0);
   }
 
   function start() {
-    audio.current?.play().catch(() => {});
+    const el = audio.current;
+    if (el?.error) el.load();
+    el?.play().catch(() => {});
     setGame((g) => play(g, settingsRef.current));
   }
 
@@ -167,6 +183,10 @@ export function Player() {
   }
 
   const [word, sub] = COPY[phase];
+  let note: string = sub;
+  if (errors >= order.length)
+    note = "The music won't load. Check your connection, then press play.";
+  if (!track) note = "Pick at least one song to play.";
   const freezeLeft = Math.ceil(game.freezeFor - game.frozenFor);
   const big = {
     playing: {
@@ -219,10 +239,12 @@ export function Player() {
           </div>
         </header>
 
-        <div className="mt-10 flex flex-col gap-2.5" aria-live="polite">
-          <h1 className="fb-dance text-8xl leading-[0.9]">{word}</h1>
-          <p className="fb-bob font-medium text-lg">
-            {track ? sub : "Pick at least one song to play."}
+        <div className="mt-10 flex flex-col gap-2.5">
+          <h1 className="fb-dance text-8xl leading-[0.9]" aria-live="polite">
+            {word}
+          </h1>
+          <p className="fb-bob font-medium text-lg" aria-live="polite">
+            {note}
           </p>
           {settings.countdown && playing && (
             <p className="font-bold tabular-nums">
@@ -329,7 +351,11 @@ export function Player() {
         src={track?.src}
         preload="auto"
         onEnded={next}
-        onError={() => order.length > 1 && next()}
+        onError={() => {
+          setErrors(errors + 1);
+          if (errors + 1 < order.length) next();
+          else setGame(pause);
+        }}
         onTimeUpdate={(e) => setAt(e.currentTarget.currentTime)}
         onLoadedMetadata={(e) => {
           const el = e.currentTarget;
@@ -337,6 +363,7 @@ export function Player() {
             el.currentTime = between(0, el.duration * 0.4);
         }}
         onCanPlay={(e) => {
+          setErrors(0);
           if (phaseRef.current === "playing") e.currentTarget.play().catch(() => {});
         }}
       />
